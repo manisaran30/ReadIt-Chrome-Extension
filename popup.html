@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ReadIt</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 16px;
+      width: 320px;
+      background: #f7f4ee;
+      color: #222;
+    }
+
+    h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: #555;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px;
+      background: #1d6b57;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #155343;
+    }
+
+    button.secondary {
+      background: #b2472f;
+    }
+
+    button.secondary:hover {
+      background: #8f3825;
+    }
+
+    .button-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    #status {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #444;
+    }
+
+    #result {
+      margin-top: 12px;
+      padding: 12px;
+      background: white;
+      border-radius: 10px;
+      border: 1px solid #e3ddd2;
+    }
+
+    #result h4 {
+      margin: 0 0 8px;
+      font-size: 14px;
+    }
+
+    #result p {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: #333;
+    }
+
+    #result p:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <h3>ReadIt</h3>
+  <p>Day 2: extract readable text from the active page and play it with browser text-to-speech.</p>
+  <div class="button-row">
+    <button id="read">Read Aloud</button>
+    <button id="stop" class="secondary">Stop</button>
+  </div>
+  <div id="status">Ready to read the active tab.</div>
+  <div id="result" hidden>
+    <h4>Page Preview</h4>
+    <p><strong>Title:</strong> <span id="page-title">-</span></p>
+    <p><strong>Selection:</strong> <span id="selected-text">-</span></p>
+    <p><strong>Preview:</strong> <span id="page-preview">-</span></p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
