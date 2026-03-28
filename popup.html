@@ -51,6 +51,69 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+      margin-top: 12px;
+    }
+
+    .controls {
+      margin-top: 12px;
+      padding: 12px;
+      background: white;
+      border: 1px solid #e3ddd2;
+      border-radius: 10px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #d0c7bb;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fffdf9;
+      color: #222;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      margin: 6px 0 0;
+      accent-color: #1d6b57;
+    }
+
+    .range-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .range-label label {
+      margin: 0;
+    }
+
+    .range-label span {
+      font-size: 12px;
+      font-weight: 500;
+      color: #555;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #333;
+    }
+
+    .checkbox-row input {
+      margin: 0;
     }
 
     #status {
@@ -85,9 +148,28 @@
 </head>
 <body>
   <h3>ReadIt</h3>
-  <p>Day 2: extract readable text from the active page and play it with browser text-to-speech.</p>
+  <p>Day 3: add playback controls, voice choice, and optional page highlighting while the extension reads.</p>
+  <div class="controls">
+    <label for="voice-select">Voice</label>
+    <select id="voice-select">
+      <option>Loading voices...</option>
+    </select>
+    <div class="range-label">
+      <label for="speed-control">Speed</label>
+      <span id="speed-value">1.0x</span>
+    </div>
+    <input id="speed-control" type="range" min="0.7" max="1.5" step="0.1" value="1">
+    <label class="checkbox-row" for="highlight-toggle">
+      <input id="highlight-toggle" type="checkbox" checked>
+      Highlight the paragraph being read on the page
+    </label>
+  </div>
   <div class="button-row">
     <button id="read">Read Aloud</button>
+    <button id="pause">Pause</button>
+  </div>
+  <div class="button-row">
+    <button id="resume">Resume</button>
     <button id="stop" class="secondary">Stop</button>
   </div>
   <div id="status">Ready to read the active tab.</div>
@@ -96,6 +178,7 @@
     <p><strong>Title:</strong> <span id="page-title">-</span></p>
     <p><strong>Selection:</strong> <span id="selected-text">-</span></p>
     <p><strong>Preview:</strong> <span id="page-preview">-</span></p>
+    <p><strong>Segments:</strong> <span id="segment-count">-</span></p>
   </div>
 
   <script src="popup.js"></script>
