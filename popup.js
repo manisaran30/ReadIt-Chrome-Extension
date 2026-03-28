@@ -1,5 +1,6 @@
 const readButton = document.getElementById("read");
 const pauseButton = document.getElementById("pause");
+const nextButton = document.getElementById("next");
 const resumeButton = document.getElementById("resume");
 const stopButton = document.getElementById("stop");
 const voiceSelect = document.getElementById("voice-select");
@@ -66,6 +67,18 @@ resumeButton.addEventListener("click", async () => {
     status.textContent = response?.message || "Playback resumed.";
   } catch (error) {
     status.textContent = `Could not resume playback: ${error.message}`;
+  }
+});
+
+nextButton.addEventListener("click", async () => {
+  status.textContent = "Skipping the current segment...";
+
+  try {
+    const tabId = await getActiveTabId();
+    const response = await runReaderAction(tabId, "next");
+    status.textContent = response?.message || "Skipped the current segment.";
+  } catch (error) {
+    status.textContent = `Could not skip the current segment: ${error.message}`;
   }
 });
 
@@ -272,6 +285,7 @@ function runReaderActionOnPage(action, settings) {
         segments: [],
         currentIndex: 0,
         isPaused: false,
+        isStopped: false,
         voiceName: "",
         rate: 1,
         shouldHighlight: true,
@@ -320,12 +334,13 @@ function runReaderActionOnPage(action, settings) {
     state.segments = [];
     state.currentIndex = 0;
     state.isPaused = false;
+    state.isStopped = true;
   }
 
   function speakCurrentSegment(sessionId) {
     const state = ensureReadItState();
 
-    if (state.sessionId !== sessionId || state.isPaused) {
+    if (state.sessionId !== sessionId || state.isPaused || state.isStopped) {
       return;
     }
 
@@ -363,7 +378,7 @@ function runReaderActionOnPage(action, settings) {
     utterance.onend = () => {
       const latestState = ensureReadItState();
 
-      if (latestState.sessionId !== sessionId || latestState.isPaused) {
+      if (latestState.sessionId !== sessionId || latestState.isPaused || latestState.isStopped) {
         return;
       }
 
@@ -374,7 +389,7 @@ function runReaderActionOnPage(action, settings) {
     utterance.onerror = () => {
       const latestState = ensureReadItState();
 
-      if (latestState.sessionId !== sessionId) {
+      if (latestState.sessionId !== sessionId || latestState.isStopped) {
         return;
       }
 
@@ -415,6 +430,7 @@ function runReaderActionOnPage(action, settings) {
     state.segments = segments;
     state.currentIndex = 0;
     state.isPaused = false;
+    state.isStopped = false;
     state.voiceName = settings.voiceName || "";
     state.rate = Number(settings.rate) || 1;
     state.shouldHighlight = Boolean(settings.shouldHighlight);
@@ -433,6 +449,7 @@ function runReaderActionOnPage(action, settings) {
     }
 
     state.isPaused = true;
+    state.isStopped = false;
     window.speechSynthesis.pause();
     return { ok: true, message: "Playback paused." };
   }
@@ -443,6 +460,7 @@ function runReaderActionOnPage(action, settings) {
     }
 
     state.isPaused = false;
+    state.isStopped = false;
 
     if (window.speechSynthesis.paused) {
       window.speechSynthesis.resume();
@@ -453,14 +471,50 @@ function runReaderActionOnPage(action, settings) {
     return { ok: true, message: "Playback resumed." };
   }
 
+  if (action === "next") {
+    if (!state.segments.length) {
+      return { ok: false, message: "Nothing is currently playing." };
+    }
+
+    state.currentIndex += 1;
+    state.isPaused = false;
+    state.isStopped = false;
+    state.sessionId += 1;
+    const nextSessionId = state.sessionId;
+    clearReadItHighlight(state);
+    window.speechSynthesis.cancel();
+
+    if (state.currentIndex >= state.segments.length) {
+      finishReading(nextSessionId);
+      return { ok: true, message: "Reached the end of the readable content." };
+    }
+
+    window.setTimeout(() => {
+      const latestState = ensureReadItState();
+
+      if (
+        latestState.isStopped ||
+        latestState.isPaused ||
+        latestState.sessionId !== nextSessionId
+      ) {
+        return;
+      }
+
+      speakCurrentSegment(nextSessionId);
+    }, 0);
+
+    return { ok: true, message: "Skipped the current segment." };
+  }
+
   if (action === "stop") {
     state.sessionId += 1;
     state.segments = [];
     state.currentIndex = 0;
     state.isPaused = false;
+    state.isStopped = true;
 
-    window.speechSynthesis.cancel();
     clearReadItHighlight(state);
+    window.speechSynthesis.cancel();
 
     return { ok: true, message: "Playback stopped." };
   }
