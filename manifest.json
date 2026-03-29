@@ -1,9 +1,0 @@
-{
-  "manifest_version": 3,
-  "name": "ReadIt",
-  "version": "1.0",
-  "action": {
-    "default_popup": "popup.html"
-  },
-  "permissions": ["activeTab", "scripting"]
-}

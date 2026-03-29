@@ -9,13 +9,13 @@
       margin: 0;
       padding: 16px;
       width: 320px;
-      background: #f7f4ee;
+      background: linear-gradient(180deg, #f7f4ee 0%, #efe7da 100%);
       color: #222;
     }
 
     h3 {
-      margin: 0 0 12px;
-      font-size: 20px;
+      margin: 0;
+      font-size: 21px;
     }
 
     p {
@@ -60,6 +60,26 @@
       background: white;
       border: 1px solid #e3ddd2;
       border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(89, 61, 23, 0.08);
+    }
+
+    .intro {
+      margin-top: 8px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid #e8ded0;
+      border-radius: 10px;
+    }
+
+    .intro p {
+      margin: 6px 0 0;
+      font-size: 13px;
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #6a6054;
     }
 
     label {
@@ -148,7 +168,10 @@
 </head>
 <body>
   <h3>ReadIt</h3>
-  <p>Day 3: add playback controls, voice choice, and optional page highlighting while the extension reads.</p>
+  <div class="intro">
+    <strong>Article Reader</strong>
+    <p>Best for blogs, long-form articles, and news stories. Other page types will be rejected with a clear message.</p>
+  </div>
   <div class="controls">
     <label for="voice-select">Voice</label>
     <select id="voice-select">
@@ -163,6 +186,7 @@
       <input id="highlight-toggle" type="checkbox" checked>
       Highlight the paragraph being read on the page
     </label>
+    <div class="hint">A floating controller will stay on the page while reading is active.</div>
   </div>
   <div class="button-row">
     <button id="read">Read Aloud</button>
@@ -175,9 +199,10 @@
   <div class="button-row">
     <button id="stop" class="secondary">Stop</button>
   </div>
-  <div id="status">Ready to read the active tab.</div>
+  <div id="status">Ready to read a blog, article, or news story.</div>
   <div id="result" hidden>
     <h4>Page Preview</h4>
+    <p><strong>Content Type:</strong> <span id="content-type">-</span></p>
     <p><strong>Title:</strong> <span id="page-title">-</span></p>
     <p><strong>Selection:</strong> <span id="selected-text">-</span></p>
     <p><strong>Preview:</strong> <span id="page-preview">-</span></p>
