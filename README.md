@@ -45,7 +45,7 @@ cd ".\backend"
 & "..\.venv\Scripts\Activate.ps1"
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-python -m uvicorn server:app --host 127.0.0.1 --port 8005
+python server.py
 ```
 
 When it is running, these endpoints should be available:
@@ -98,6 +98,7 @@ If the page does not look like supported editorial content, the extension shows 
 - The backend and extension are intentionally separated so Python cache files do not break Chrome extension loading.
 - The backend currently runs locally on `http://127.0.0.1:8005`.
 - A local Kitten TTS server must be running before `Read Aloud` will work.
+- The backend can be started directly with `python server.py` from the `backend/` folder after activating the virtual environment.
 
 ## Future Improvements
 
