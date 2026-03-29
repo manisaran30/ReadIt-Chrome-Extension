@@ -69,3 +69,9 @@ def tts(payload: TTSRequest) -> Response:
     audio = model.generate(text, voice=payload.voice, speed=payload.speed)
     wav_bytes = pcm16_wav_bytes(audio)
     return Response(content=wav_bytes, media_type="audio/wav")
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run("server:app", host="127.0.0.1", port=8005, reload=False)
+
