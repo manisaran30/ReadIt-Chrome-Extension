@@ -1,0 +1,27 @@
+{
+  "name": "readit-chrome-extension",
+  "version": "1.0.0",
+  "description": "ReadIt is a Chrome extension that turns supported long-form web content into spoken audio with a cleaner, product-style listening experience.",
+  "main": "index.js",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/manisaran30/ReadIt-Chrome-Extension.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/manisaran30/ReadIt-Chrome-Extension/issues"
+  },
+  "homepage": "https://github.com/manisaran30/ReadIt-Chrome-Extension#readme",
+  "dependencies": {
+    "@huggingface/transformers": "^4.0.1",
+    "esbuild": "^0.28.0",
+    "onnxruntime-web": "^1.25.0-dev.20260327-722743c0e2",
+    "phonemizer": "^1.2.1"
+  }
+}

@@ -1,13 +1,43 @@
 {
-  "manifest_version": 3,
-  "name": "ReadIt",
-  "version": "1.0",
-  "action": {
-    "default_popup": "popup.html"
-  },
-  "permissions": ["activeTab", "scripting"],
-  "host_permissions": [
-    "http://127.0.0.1:8005/*",
-    "http://localhost:8005/*"
-  ]
+    "manifest_version":  3,
+    "name":  "ReadIt",
+    "version":  "1.0.0",
+    "description":  "Listen to articles, blogs, and news stories with on-device Kitten TTS.",
+    "action":  {
+                   "default_popup":  "popup.html",
+                   "default_title":  "ReadIt",
+                   "default_icon":  {
+                                        "16":  "icons/icon-16.png",
+                                        "32":  "icons/icon-32.png",
+                                        "48":  "icons/icon-48.png",
+                                        "128":  "icons/icon-128.png"
+                                    }
+               },
+    "permissions":  [
+                        "activeTab",
+                        "scripting",
+                        "storage"
+                    ],
+    "host_permissions":  [
+                             "https://raw.githubusercontent.com/*",
+                             "https://huggingface.co/*",
+                             "https://*.huggingface.co/*",
+                             "https://*.hf.co/*"
+                         ],
+    "web_accessible_resources":  [
+                                     {
+                                         "resources":  [
+                                                           "vendor/onnxruntime/*"
+                                                       ],
+                                         "matches":  [
+                                                         "\u003call_urls\u003e"
+                                                     ]
+                                     }
+                                 ],
+    "icons":  {
+                  "16":  "icons/icon-16.png",
+                  "32":  "icons/icon-32.png",
+                  "48":  "icons/icon-48.png",
+                  "128":  "icons/icon-128.png"
+              }
 }

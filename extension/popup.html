@@ -4,211 +4,403 @@
   <meta charset="UTF-8">
   <title>ReadIt</title>
   <style>
+    :root {
+      color-scheme: light;
+      --bg-cream: #edfdf9;
+      --bg-sand: #d8faf1;
+      --panel: rgba(248, 255, 253, 0.94);
+      --panel-strong: #ffffff;
+      --line: rgba(16, 183, 161, 0.16);
+      --text: #12322c;
+      --muted: #5d7d77;
+      --brand: #12d8c4;
+      --brand-strong: #0cb7a5;
+      --danger: #a04430;
+      --success-bg: #e2f3ed;
+      --success-text: #115442;
+      --warm-bg: #e9fbf7;
+      --warm-text: #127c70;
+      --shadow: 0 20px 48px rgba(18, 104, 92, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: Arial, sans-serif;
+      width: 368px;
       margin: 0;
-      padding: 16px;
-      width: 320px;
-      background: linear-gradient(180deg, #f7f4ee 0%, #efe7da 100%);
-      color: #222;
+      padding: 18px;
+      font-family: "Aptos", "Trebuchet MS", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.92), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(18, 216, 196, 0.18), transparent 32%),
+        linear-gradient(180deg, var(--bg-cream), var(--bg-sand));
     }
 
-    h3 {
-      margin: 0;
-      font-size: 21px;
+    .shell {
+      background: rgba(245, 255, 252, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
     }
 
-    p {
-      margin: 0 0 12px;
-      color: #555;
-      font-size: 14px;
-      line-height: 1.4;
-    }
-
-    button {
-      border: 0;
-      border-radius: 10px;
-      padding: 12px;
-      background: #1d6b57;
+    .hero {
+      padding: 18px 18px 16px;
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.18), transparent 34%),
+        linear-gradient(135deg, rgba(12, 183, 165, 0.98), rgba(18, 216, 196, 0.94));
       color: white;
-      font-size: 14px;
-      cursor: pointer;
     }
 
-    button:hover {
-      background: #155343;
+    .brand-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    button.secondary {
-      background: #b2472f;
+    .brand-stack {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    button.secondary:hover {
-      background: #8f3825;
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 6px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
     }
 
-    .button-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
+    .brand-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
     }
 
-    .controls {
-      margin-top: 12px;
-      padding: 12px;
-      background: white;
-      border: 1px solid #e3ddd2;
-      border-radius: 10px;
-      box-shadow: 0 10px 24px rgba(89, 61, 23, 0.08);
-    }
-
-    .intro {
-      margin-top: 8px;
-      padding: 12px;
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid #e8ded0;
-      border-radius: 10px;
-    }
-
-    .intro p {
-      margin: 6px 0 0;
+    .brand-subtitle {
+      margin: 8px 0 0;
       font-size: 13px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.86);
     }
 
-    .hint {
-      margin-top: 10px;
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
       font-size: 12px;
-      color: #6a6054;
+      font-weight: 700;
+      white-space: nowrap;
     }
+
+    .pill.online {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .pill.warm {
+      background: var(--warm-bg);
+      color: var(--warm-text);
+    }
+
+    .supported-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .supported-chip {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 12px;
+      color: white;
+    }
+
+    .section { padding: 16px 18px 0; }
+    .section:last-child { padding-bottom: 18px; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .field { margin-top: 12px; }
+    .field:first-child { margin-top: 0; }
 
     label {
       display: block;
       margin-bottom: 6px;
       font-size: 13px;
-      font-weight: 600;
-      color: #333;
+      font-weight: 700;
+      color: #18433b;
     }
+
+    select, input[type="range"] { width: 100%; }
 
     select {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #d0c7bb;
-      border-radius: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(18, 183, 165, 0.16);
+      background: var(--panel-strong);
+      color: var(--text);
       font-size: 13px;
-      background: #fffdf9;
-      color: #222;
+      outline: none;
     }
 
-    input[type="range"] {
-      width: 100%;
-      margin: 6px 0 0;
-      accent-color: #1d6b57;
-    }
-
-    .range-label {
+    .range-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-top: 12px;
+      justify-content: space-between;
+      margin-bottom: 8px;
     }
 
-    .range-label label {
-      margin: 0;
-    }
-
-    .range-label span {
+    .range-value {
       font-size: 12px;
-      font-weight: 500;
-      color: #555;
+      font-weight: 700;
+      color: var(--brand);
     }
+
+    input[type="range"] { accent-color: var(--brand); }
 
     .checkbox-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-top: 12px;
+      gap: 10px;
+      margin-top: 14px;
       font-size: 13px;
-      color: #333;
+      color: #1c4d45;
     }
 
     .checkbox-row input {
       margin: 0;
+      accent-color: var(--brand);
     }
 
-    #status {
-      margin-top: 12px;
-      font-size: 13px;
-      color: #444;
+    .helper {
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
     }
 
-    #result {
-      margin-top: 12px;
-      padding: 12px;
-      background: white;
-      border-radius: 10px;
-      border: 1px solid #e3ddd2;
-    }
-
-    #result h4 {
-      margin: 0 0 8px;
+    .primary-button {
+      width: 100%;
+      border: 0;
+      border-radius: 15px;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-strong));
+      color: white;
       font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    #result p {
-      margin: 0 0 10px;
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .control-grid button {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 8px;
+      background: rgba(21, 92, 76, 0.1);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .control-grid button.secondary {
+      background: rgba(160, 68, 48, 0.12);
+      color: var(--danger);
+    }
+
+    .status-banner {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      color: #24524b;
       font-size: 13px;
-      color: #333;
+      line-height: 1.45;
     }
 
-    #result p:last-child {
-      margin-bottom: 0;
+    .status-label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .preview-card[hidden] { display: none; }
+    .preview-card { margin-top: 12px; }
+
+    .stat-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .stat-chip {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(21, 92, 76, 0.08);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .preview-item { margin-top: 10px; }
+    .preview-item:first-of-type { margin-top: 0; }
+
+    .preview-label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .preview-value {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #24524b;
+      word-break: break-word;
     }
   </style>
 </head>
 <body>
-  <h3>ReadIt</h3>
-  <div class="intro">
-    <strong>Article Reader</strong>
-    <p>Best for blogs, long-form articles, and news stories. Other page types will be rejected with a clear message.</p>
-  </div>
-  <div class="controls">
-    <label for="voice-select">Voice</label>
-    <select id="voice-select">
-      <option>Loading voices...</option>
-    </select>
-    <div class="range-label">
-      <label for="speed-control">Speed</label>
-      <span id="speed-value">1.0x</span>
-    </div>
-    <input id="speed-control" type="range" min="0.7" max="1.5" step="0.1" value="1">
-    <label class="checkbox-row" for="highlight-toggle">
-      <input id="highlight-toggle" type="checkbox" checked>
-      Highlight the paragraph being read on the page
-    </label>
-    <div class="hint">A floating controller will stay on the page while reading is active.</div>
-  </div>
-  <div class="button-row">
-    <button id="read">Read Aloud</button>
-    <button id="pause">Pause</button>
-  </div>
-  <div class="button-row">
-    <button id="next">Skip</button>
-    <button id="resume">Resume</button>
-  </div>
-  <div class="button-row">
-    <button id="stop" class="secondary">Stop</button>
-  </div>
-  <div id="status">Ready to read a blog, article, or news story.</div>
-  <div id="result" hidden>
-    <h4>Page Preview</h4>
-    <p><strong>Content Type:</strong> <span id="content-type">-</span></p>
-    <p><strong>Title:</strong> <span id="page-title">-</span></p>
-    <p><strong>Selection:</strong> <span id="selected-text">-</span></p>
-    <p><strong>Preview:</strong> <span id="page-preview">-</span></p>
-    <p><strong>Segments:</strong> <span id="segment-count">-</span></p>
+  <div class="shell">
+    <section class="hero">
+      <div class="brand-row">
+        <div class="brand-stack">
+          <img class="brand-logo" src="assets/readit-logo.png" alt="ReadIt logo">
+          <div>
+            <h1 class="brand-title">ReadIt</h1>
+            <p class="brand-subtitle">Turn articles into a calm listening experience powered by on-device Kitten TTS.</p>
+          </div>
+        </div>
+        <div id="backend-pill" class="pill online">Kitten First</div>
+      </div>
+      <div class="supported-row">
+        <span class="supported-chip">Articles</span>
+        <span class="supported-chip">Blogs</span>
+        <span class="supported-chip">News</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Listening Setup</h2>
+      <div class="card">
+        <div class="field">
+          <label for="voice-select">Voice</label>
+          <select id="voice-select">
+            <option>Bella</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="range-row">
+            <label for="speed-control">Reading Speed</label>
+            <span id="speed-value" class="range-value">1.0x</span>
+          </div>
+          <input id="speed-control" type="range" min="0.7" max="1.5" step="0.1" value="1">
+        </div>
+
+        <label class="checkbox-row" for="highlight-toggle">
+          <input id="highlight-toggle" type="checkbox" checked>
+          Highlight the section being read
+        </label>
+
+        <div id="engine-hint" class="helper">Kitten TTS loads inside the extension on first use. ReadIt warms it up in the background to make listening feel smoother.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Player</h2>
+      <div class="card">
+        <button id="read" class="primary-button">Read This Page</button>
+        <div class="control-grid">
+          <button id="pause">Pause</button>
+          <button id="resume">Resume</button>
+          <button id="next">Skip</button>
+          <button id="stop" class="secondary">Stop</button>
+        </div>
+
+        <div id="status" class="status-banner">
+          <span class="status-label">Status</span>
+          Ready to read a blog, article, or news story.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Page Preview</h2>
+      <div id="result" class="card preview-card" hidden>
+        <div class="stat-row">
+          <span class="stat-chip">Type: <span id="content-type">-</span></span>
+          <span class="stat-chip">Segments: <span id="segment-count">-</span></span>
+        </div>
+
+        <div class="preview-item">
+          <span class="preview-label">Title</span>
+          <div id="page-title" class="preview-value">-</div>
+        </div>
+
+        <div class="preview-item">
+          <span class="preview-label">Selected Text</span>
+          <div id="selected-text" class="preview-value">-</div>
+        </div>
+
+        <div class="preview-item">
+          <span class="preview-label">Preview</span>
+          <div id="page-preview" class="preview-value">-</div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script src="popup.js"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+

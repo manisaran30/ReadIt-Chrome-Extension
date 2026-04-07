@@ -1,4 +1,0 @@
-fastapi==0.116.1
-uvicorn==0.35.0
-numpy>=1.26,<3
-https://github.com/KittenML/KittenTTS/releases/download/0.8.1/kittentts-0.8.1-py3-none-any.whl

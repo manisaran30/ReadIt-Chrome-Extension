@@ -1,5 +1,6 @@
-BUILD_PLAN.md
 .venv/
 .vscode/
 __pycache__/
 *.pyc
+BUILD_PLAN.md
+node_modules/
